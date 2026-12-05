@@ -678,6 +678,553 @@ button.week-day:hover { background:#302833; }
 #rwb-time-error { color:#a12e54;font-size:12px; }
 @media(max-width:767px) { #rwb-root input { font-size:16px; } #rwb-root button { min-height:42px; } }
 </style>
+<style id="nitochka-canvas-worlds">
+/* Canvas worlds share the same controls and node geometry. */
+:where(#canvas-view, #subtask-modal) {
+    --grid:linear-gradient(to right,#76919a27 1px,transparent 1px) 0 0/48px 48px,
+        linear-gradient(to bottom,#76919a27 1px,transparent 1px) 0 0/48px 48px;
+    --stars:radial-gradient(circle,#fff7 0 1px,transparent 1.6px) 12px 9px/71px 71px,
+        radial-gradient(circle,#c6acff59 0 1px,transparent 1.6px) 31px 18px/103px 103px;
+    --waves:radial-gradient(ellipse at 50% 100%,transparent 0 49%,#80918b39 50% 52%,transparent 53%) 0 0/76px 32px,
+        radial-gradient(ellipse at 50% 100%,transparent 0 35%,#80918b2d 36% 38%,transparent 39%) 0 0/76px 32px;
+}
+:where(#canvas-view, #subtask-modal) {
+    --world-floor:#e1e4df;
+    --world-horizon:#cadbd1;
+    --world-surface:#fafaf3;
+    --world-panel:#e3e9e3;
+    --world-text:#243735;
+    --world-muted:#4d6560;
+    --world-edge:#a0aca3;
+    --world-accent:#246956;
+    --world-counter:#a24e34;
+    --world-thread:#367e73;
+    --world-thread-end:#925030;
+    --world-motif:radial-gradient(circle,#426f5a46 0 .75px,transparent 1.1px) 0 0/47px 47px, repeating-linear-gradient(124deg,transparent 0 55px,#48695b1a 56px 57px,transparent 58px 109px), radial-gradient(ellipse at 86% 28%,#4fa78934,transparent 44%);
+    --world-scheme:light;
+    --world-on-accent:#ffffff;
+    --world-loose:#a32f45;
+}
+
+[data-canvas-theme="evy"] {
+    --world-floor:#f0e2d4;
+    --world-horizon:#f5d0bc;
+    --world-surface:#fff9ee;
+    --world-panel:#f1e7dc;
+    --world-text:#33251f;
+    --world-muted:#634c43;
+    --world-edge:#b79484;
+    --world-accent:#8f302e;
+    --world-counter:#2b5266;
+    --world-thread:#923b33;
+    --world-thread-end:#365c75;
+    --world-motif:radial-gradient(circle at 82% 17%,#bc483432 0 10vmin,transparent 10.2vmin), var(--waves);
+    --world-scheme:light;
+    --world-on-accent:#ffffff;
+    --world-loose:#a32f45;
+}
+
+[data-canvas-theme="aura"] {
+    --world-floor:#1c1b35;
+    --world-horizon:#353656;
+    --world-surface:#27273e;
+    --world-panel:#353750;
+    --world-text:#f7f1ff;
+    --world-muted:#c6c1d9;
+    --world-edge:#68647c;
+    --world-accent:#cab9ff;
+    --world-counter:#ffc282;
+    --world-thread:#f7bc80;
+    --world-thread-end:#b1aeff;
+    --world-motif:var(--stars), radial-gradient(ellipse at 92% 78%,#c484664b,transparent 44%), repeating-radial-gradient(ellipse at 86% 60%,transparent 0 54px,#a69bd829 55px 56px,transparent 57px 99px), radial-gradient(circle at 84% 37%,#a293cf45 0 9vmin,transparent 9.2vmin);
+    --world-scheme:dark;
+    --world-on-accent:#221c23;
+    --world-loose:#ff8b93;
+}
+
+[data-canvas-theme="reload"] {
+    --world-floor:#dfdcd2;
+    --world-horizon:#eae1d4;
+    --world-surface:#faf5eb;
+    --world-panel:#e8e1d8;
+    --world-text:#262b2c;
+    --world-muted:#555a58;
+    --world-edge:#9f9e94;
+    --world-accent:#5b3636;
+    --world-counter:#385c63;
+    --world-thread:#87453e;
+    --world-thread-end:#416b70;
+    --world-motif:repeating-linear-gradient(165deg,transparent 0 34px,#29302e13 35px 37px,transparent 39px 62px), radial-gradient(ellipse at 97% 35%,#211d2138,transparent 36%), radial-gradient(circle at 79% 24%,#ba403626 0 7vmin,transparent 7.2vmin);
+    --world-scheme:light;
+    --world-on-accent:#ffffff;
+    --world-loose:#a32f45;
+}
+
+[data-canvas-theme="birch"] {
+    --world-floor:#dbe4d9;
+    --world-horizon:#bcd1bb;
+    --world-surface:#f7f9ef;
+    --world-panel:#e3eadc;
+    --world-text:#27372b;
+    --world-muted:#435a47;
+    --world-edge:#a2b19f;
+    --world-accent:#426445;
+    --world-counter:#815333;
+    --world-thread:#4e724b;
+    --world-thread-end:#875537;
+    --world-motif:repeating-linear-gradient(84deg,transparent 0 86px,#edf3e1b0 87px 100px,#39443c39 101px 102px,transparent 103px 179px), repeating-linear-gradient(9deg,transparent 0 31px,#4764521e 32px 33px,transparent 34px 57px);
+    --world-scheme:light;
+    --world-on-accent:#ffffff;
+    --world-loose:#a32f45;
+}
+
+[data-canvas-theme="aist"] {
+    --world-floor:#dae6df;
+    --world-horizon:#c3dacd;
+    --world-surface:#fbf9ed;
+    --world-panel:#e3ece5;
+    --world-text:#203631;
+    --world-muted:#46625a;
+    --world-edge:#92aea3;
+    --world-accent:#28675d;
+    --world-counter:#a24639;
+    --world-thread:#8e4a36;
+    --world-thread-end:#297065;
+    --world-motif:radial-gradient(circle at 79% 25%,#bd514a4d 0 9vmin,transparent 9.2vmin), repeating-radial-gradient(ellipse at 105% 110%,transparent 0 28px,#5b8b7f36 29px 30px,transparent 31px 43px);
+    --world-scheme:light;
+    --world-on-accent:#ffffff;
+    --world-loose:#a32f45;
+}
+
+[data-canvas-theme="coins"] {
+    --world-floor:#15253a;
+    --world-horizon:#263749;
+    --world-surface:#223147;
+    --world-panel:#2a3d50;
+    --world-text:#fff6e3;
+    --world-muted:#c0ced4;
+    --world-edge:#67747d;
+    --world-accent:#f1ce85;
+    --world-counter:#91dad2;
+    --world-thread:#edc36a;
+    --world-thread-end:#91cfcc;
+    --world-motif:var(--grid), repeating-radial-gradient(circle at 86% 52%,transparent 0 53px,#e6b96427 54px 55px,transparent 57px 64px), radial-gradient(ellipse at 88% 40%,#ba883520,transparent 41%);
+    --world-scheme:dark;
+    --world-on-accent:#221c23;
+    --world-loose:#ff8b93;
+}
+
+[data-canvas-theme="home"] {
+    --world-floor:#dedfd7;
+    --world-horizon:#bcd1dd;
+    --world-surface:#fff9ec;
+    --world-panel:#e5e9e4;
+    --world-text:#3c3128;
+    --world-muted:#654f42;
+    --world-edge:#baa291;
+    --world-accent:#335c75;
+    --world-counter:#8e612f;
+    --world-thread:#4d7185;
+    --world-thread-end:#8c6437;
+    --world-motif:linear-gradient(180deg,transparent 17%,#f7ecdcb0 79%,#dcc39b93), repeating-linear-gradient(90deg,transparent 0 106px,#59788825 107px 109px,transparent 110px 174px), repeating-linear-gradient(74deg,transparent 0 28px,#8d6a442c 29px 30px,transparent 31px 68px);
+    --world-scheme:light;
+    --world-on-accent:#ffffff;
+    --world-loose:#a32f45;
+}
+
+[data-canvas-theme="drive"] {
+    --world-floor:#26363a;
+    --world-horizon:#455959;
+    --world-surface:#304148;
+    --world-panel:#394f53;
+    --world-text:#f4f4e9;
+    --world-muted:#c1d2ce;
+    --world-edge:#6e8585;
+    --world-accent:#96ddd2;
+    --world-counter:#ffbd86;
+    --world-thread:#fac08e;
+    --world-thread-end:#8ad5ca;
+    --world-motif:repeating-linear-gradient(132deg,transparent 0 34px,#b6d6c92c 35px 36px,transparent 37px 70px), linear-gradient(132deg,transparent 65.5%,#efb07e62 65.6% 65.9%,transparent 66% 70%,#efb07e62 70.1% 70.4%,transparent 70.5%), radial-gradient(ellipse at 74% 21%,#acd1bc31,transparent 48%);
+    --world-scheme:dark;
+    --world-on-accent:#221c23;
+    --world-loose:#ff8b93;
+}
+
+[data-canvas-theme="svag"] {
+    --world-floor:#172b34;
+    --world-horizon:#263d48;
+    --world-surface:#233843;
+    --world-panel:#2c4752;
+    --world-text:#ebfdff;
+    --world-muted:#b9d1da;
+    --world-edge:#577782;
+    --world-accent:#a3e3ed;
+    --world-counter:#f7a4cd;
+    --world-thread:#ed9ac8;
+    --world-thread-end:#8bdae7;
+    --world-motif:var(--waves), radial-gradient(ellipse at 93% 25%,#bd6ba841,transparent 49%), linear-gradient(115deg,transparent 48%,#78b0c72b 50%,transparent 53%);
+    --world-scheme:dark;
+    --world-on-accent:#221c23;
+    --world-loose:#ff8b93;
+}
+
+[data-canvas-theme="collector"] {
+    --world-floor:#dce0e6;
+    --world-horizon:#d7dce9;
+    --world-surface:#f9f9f8;
+    --world-panel:#e7eaf0;
+    --world-text:#30364b;
+    --world-muted:#555f75;
+    --world-edge:#a2aab9;
+    --world-accent:#4e577e;
+    --world-counter:#3d6c5e;
+    --world-thread:#596595;
+    --world-thread-end:#4a7768;
+    --world-motif:radial-gradient(ellipse at 15% 16%,#c2afdc91,transparent 43%), radial-gradient(ellipse at 82% 22%,#b5dfd993,transparent 51%), radial-gradient(ellipse at 90% 91%,#f1ccbd9c,transparent 55%), repeating-radial-gradient(ellipse at 83% 70%,transparent 0 37px,#7d819720 38px 39px,transparent 40px 65px);
+    --world-scheme:light;
+    --world-on-accent:#ffffff;
+    --world-loose:#a32f45;
+}
+
+[data-canvas-theme="game"] {
+    --world-floor:#2d1820;
+    --world-horizon:#472731;
+    --world-surface:#38252c;
+    --world-panel:#492c36;
+    --world-text:#fff2ec;
+    --world-muted:#dbc3c5;
+    --world-edge:#895867;
+    --world-accent:#ffabb1;
+    --world-counter:#c8badf;
+    --world-thread:#f098a5;
+    --world-thread-end:#cab9e7;
+    --world-motif:repeating-linear-gradient(142deg,transparent 0 36px,#e78a9828 37px 38px,#1b101c55 39px 43px,transparent 44px 85px), repeating-linear-gradient(32deg,transparent 0 31px,#170e1675 32px 33px,transparent 34px 68px), radial-gradient(ellipse at 90% 22%,#80374679,transparent 55%);
+    --world-scheme:dark;
+    --world-on-accent:#221c23;
+    --world-loose:#ff8b93;
+}
+
+[data-canvas-theme="school"] {
+    --world-floor:#dbe7ee;
+    --world-horizon:#c5dae9;
+    --world-surface:#f9faf3;
+    --world-panel:#e2edf2;
+    --world-text:#21354a;
+    --world-muted:#435d74;
+    --world-edge:#90a5b7;
+    --world-accent:#2d5880;
+    --world-counter:#8e551f;
+    --world-thread:#875720;
+    --world-thread-end:#34658f;
+    --world-motif:var(--grid), repeating-linear-gradient(145deg,transparent 0 44px,#42749c31 45px 47px,transparent 48px 56px,#42749c31 57px 59px,transparent 60px 146px);
+    --world-scheme:light;
+    --world-on-accent:#ffffff;
+    --world-loose:#a32f45;
+}
+
+#canvas-view {
+    background:var(--world-floor);
+    color:var(--world-text);
+    color-scheme:var(--world-scheme);
+}
+
+#canvas-view .canvas-toolbar {
+    background:var(--world-surface);
+    border-color:var(--world-edge);
+    box-shadow:none;
+    backdrop-filter:none;
+    gap:12px;
+}
+.canvas-identity, .canvas-caption { min-width:0; }
+#canvas-task-title {
+    color:var(--world-text);
+    font-family:Georgia,serif;
+    font-size:clamp(17px,2.1vw,25px);
+    line-height:1.13;
+    overflow-wrap:anywhere;
+}
+#canvas-task-title > span { flex:none; background:var(--world-counter); }
+#canvas-task-stats { color:var(--world-muted); margin-top:3px; }
+#canvas-view .canvas-control,
+#canvas-view .canvas-zoom,
+#canvas-view .canvas-total {
+    color:var(--world-text);
+    background:var(--world-panel);
+    border-color:var(--world-edge);
+    box-shadow:none;
+    white-space:nowrap;
+}
+#canvas-view .canvas-control:hover,
+#canvas-view .canvas-zoom button:hover {
+    color:var(--world-text);
+    background:color-mix(in srgb,var(--world-counter) 15%,var(--world-panel));
+}
+#canvas-view .canvas-total { color:var(--world-text); }
+#canvas-view #zoom-indicator { color:var(--world-muted); }
+#canvas-view #btn-add-card {
+    color:var(--world-on-accent);
+    background:var(--world-accent);
+    border-color:var(--world-accent);
+    box-shadow:none;
+}
+#canvas-view #btn-add-card:hover {
+    background:color-mix(in srgb,var(--world-accent) 87%,var(--world-on-accent));
+}
+#canvas-view > .utility-bar {
+    background:var(--world-panel);
+    color:var(--world-muted);
+    border-color:var(--world-edge);
+    box-shadow:none;
+}
+#canvas-view > .utility-bar button,
+#canvas-view #school-day-picker {
+    background:var(--world-surface) !important;
+    color:var(--world-text) !important;
+    border-color:var(--world-edge) !important;
+    box-shadow:none;
+}
+#canvas-view > .utility-bar button:hover:not(:disabled) {
+    background:color-mix(in srgb,var(--world-accent) 14%,var(--world-surface)) !important;
+}
+#canvas-view button:focus-visible,
+#canvas-view input:focus-visible,
+#subtask-modal :is(input,textarea,button,select):focus-visible {
+    outline:2px solid var(--world-counter);
+    outline-offset:2px;
+}
+
+#canvas-container {
+    isolation:isolate;
+    background:radial-gradient(ellipse at 82% 26%,var(--world-horizon),transparent 65%),var(--world-floor);
+}
+#canvas-container::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:var(--world-motif);
+}
+#canvas-container::after {
+    content:"";
+    position:absolute;
+    inset:9px;
+    pointer-events:none;
+    z-index:-1;
+    border:1px solid color-mix(in srgb,var(--world-edge) 55%,transparent);
+    border-radius:12px;
+}
+
+#canvas-view .canvas-node,
+#canvas-view .canvas-empty {
+    color:var(--world-text);
+    background:var(--world-surface);
+    border-color:var(--world-edge);
+    box-shadow:0 6px 12px #11211c21;
+    backdrop-filter:none;
+}
+#canvas-view .canvas-node {
+    --node-rail:var(--world-accent);
+    border-width:1px;
+    border-radius:12px;
+}
+#canvas-view .canvas-node:hover {
+    border-color:var(--world-accent);
+    box-shadow:0 9px 18px #11211c2b;
+}
+#canvas-view .canvas-node::before {
+    position:absolute;
+    content:"";
+    pointer-events:none;
+    left:-1px;
+    top:10px;
+    bottom:10px;
+    width:3px;
+    border-radius:0 4px 4px 0;
+    background:var(--node-rail);
+}
+#canvas-view .canvas-node:is(.time-card,.favorite-card,.hybrid-card) {
+    border:1px solid var(--world-edge) !important;
+    box-shadow:0 6px 12px #11211c21 !important;
+    background:var(--world-surface);
+    animation:none;
+}
+#canvas-view .canvas-node.time-card { --node-rail:var(--world-counter); }
+#canvas-view .canvas-node.favorite-card { --node-rail:#ad731f; }
+#canvas-view .canvas-node.hybrid-card { --node-rail:linear-gradient(#ad731f,var(--world-counter)); }
+#canvas-view .canvas-node.completed-folded {
+    background:transparent;
+    border-color:transparent !important;
+    box-shadow:none !important;
+}
+#canvas-view .canvas-node.completed-folded::before { display:none; }
+#canvas-view .canvas-node.completed-folded > .node-heading {
+    background:var(--world-surface);
+    border-color:var(--world-edge);
+}
+#canvas-view .canvas-node.is-completed {
+    opacity:1;
+    color:var(--world-muted);
+}
+#canvas-view .canvas-node.is-completed h4 { color:var(--world-muted); }
+#canvas-view .canvas-node.is-completed::before { opacity:.45; }
+#canvas-view .canvas-node h4 {
+    color:var(--world-text);
+    line-height:1.3;
+    overflow-wrap:anywhere;
+}
+#canvas-view .canvas-node input[type="checkbox"] { accent-color:var(--world-accent); flex:none; }
+#canvas-view .canvas-node-actions { display:flex; flex:none; align-items:center; gap:2px; }
+#canvas-view .canvas-node-actions button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:23px;
+    height:23px;
+    color:var(--world-muted);
+    border-radius:5px;
+}
+#canvas-view .canvas-node-actions button:hover {
+    background:var(--world-panel);
+    color:var(--world-text);
+}
+#canvas-view .canvas-node-actions button:last-child:hover { color:var(--world-loose); }
+#canvas-view .canvas-node .node-favorite-mark { color:var(--world-counter); }
+#canvas-view .canvas-node .node-note {
+    background:var(--world-panel);
+    color:var(--world-text);
+    border-color:transparent;
+    border-radius:7px;
+    overflow-wrap:anywhere;
+}
+#canvas-view .canvas-node .node-amount,
+#canvas-view .canvas-node .node-time {
+    color:var(--world-text);
+    background:var(--world-panel);
+    box-shadow:none;
+    border-color:transparent;
+    border-inline-start:2px solid var(--world-counter);
+}
+#canvas-view .canvas-node .node-time { border-inline-start-color:var(--world-accent); }
+#canvas-view .canvas-empty :is(h4,.fa-sun) { color:var(--world-accent); }
+#canvas-view .canvas-empty .fa-sun { animation:none; filter:none; }
+#canvas-view .canvas-empty p { color:var(--world-muted); }
+
+#canvas-view .card-anchor {
+    color:var(--world-accent);
+    background:var(--world-surface);
+    border-color:var(--world-accent);
+    box-shadow:0 2px 6px #131c2c28;
+}
+#canvas-view .card-anchor:hover,
+#canvas-view .card-anchor.active-anchor {
+    color:var(--world-on-accent);
+    background:var(--world-accent);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--world-accent) 32%,transparent);
+}
+#thread-glow-gradient stop:nth-child(1),
+#thread-glow-gradient stop:nth-child(2) { stop-color:var(--world-thread); }
+#thread-glow-gradient stop:nth-child(3) { stop-color:var(--world-thread-end); }
+#canvas-view .nitochka-thread-attached {
+    filter:none;
+    stroke-linecap:round;
+}
+#canvas-view .nitochka-thread-unattached {
+    stroke:var(--world-loose);
+    filter:none;
+    stroke-linecap:round;
+}
+#canvas-view .thread-handle[data-attached="true"] {
+    fill:var(--world-surface);
+    stroke:var(--world-accent);
+}
+#canvas-view .thread-handle[data-attached="false"] {
+    fill:var(--world-loose);
+    stroke:var(--world-surface);
+}
+@media (prefers-reduced-motion:reduce) {
+    #canvas-view :is(.thread-handle,.nitochka-thread-attached,.nitochka-thread-unattached) { animation:none; }
+}
+
+#subtask-modal[data-canvas-theme] {
+    color-scheme:var(--world-scheme);
+}
+#subtask-modal[data-canvas-theme] > .divine-card {
+    background:var(--world-surface);
+    color:var(--world-text);
+    border:1px solid var(--world-edge);
+    box-shadow:0 16px 52px #0f172a4d;
+}
+#subtask-modal[data-canvas-theme] :is(.text-jp-sky,.text-jp-skyMuted) { color:var(--world-muted); }
+#subtask-modal[data-canvas-theme] h3,
+#subtask-modal[data-canvas-theme] h3 > i { color:var(--world-text); }
+#subtask-modal[data-canvas-theme] :is(#subtask-title-input,#subtask-note-input) {
+    background:var(--world-panel);
+    color:var(--world-text);
+    border-color:var(--world-edge);
+}
+#subtask-modal[data-canvas-theme] button[type="submit"] {
+    background:var(--world-accent);
+    color:var(--world-on-accent);
+}
+#subtask-modal[data-canvas-theme] :is(.subtask-image-picker,#subtask-images-preview-container,#reload-repeat) {
+    background:var(--world-panel);
+    color:var(--world-text);
+    border-color:var(--world-edge);
+}
+#subtask-modal[data-canvas-theme] .subtask-amount-group,
+#subtask-modal[data-canvas-theme] .subtask-schedule-group {
+    color-scheme:light;
+    color:#283739;
+}
+#subtask-modal[data-canvas-theme] .subtask-image-group {
+    background:color-mix(in srgb,var(--world-panel) 65%,var(--world-surface));
+    border-color:var(--world-edge);
+}
+#subtask-modal[data-canvas-theme] #reload-options { color:var(--world-text); }
+
+/* The canvas controls remain legible when the icon font is unavailable. */
+.canvas-symbol { font:600 16px/1 system-ui,sans-serif; }
+.canvas-control .canvas-symbol { vertical-align:middle; }
+.canvas-trash {
+    position:relative;
+    display:inline-block;
+    width:9px;
+    height:10px;
+    margin-top:3px;
+    border:1px solid currentColor;
+    border-top:0;
+    border-radius:0 0 2px 2px;
+}
+.canvas-trash::before {
+    content:"";
+    position:absolute;
+    inset:-2px -2px auto;
+    border-top:1px solid currentColor;
+}
+.canvas-trash::after {
+    content:"";
+    position:absolute;
+    inset:-4px 2px auto;
+    border-top:1px solid currentColor;
+}
+#canvas-view .canvas-node:not(.completed-folded) { background-image:var(--world-node-finish,none); }
+#canvas-view[data-canvas-theme="coins"] {
+    --world-node-finish:linear-gradient(150deg,#fbd68b13,transparent 58%);
+}
+#canvas-view:is([data-canvas-theme="evy"],[data-canvas-theme="aist"],[data-canvas-theme="home"]) .canvas-node {
+    border-radius:15px;
+}
+#canvas-view[data-canvas-theme="school"] .canvas-node { border-radius:7px; }
+#canvas-view[data-canvas-theme="collector"] {
+    --world-node-finish:linear-gradient(135deg,#d9e8e24d,transparent 38%,#e0dbed40);
+}
+@media (max-width:600px) {
+    #canvas-view .canvas-toolbar { flex-wrap:wrap; padding:8px 10px; }
+    #canvas-view .canvas-identity { flex:1 1 100%; }
+    #canvas-view .canvas-node-actions button { min-width:30px; }
+    #canvas-view #placement-hint { max-width:100%; }
+}
+</style>
 </head>
 
 <body class="min-h-screen flex flex-col justify-between bg-japanese-pattern selection:bg-jp-skyPale selection:text-jp-textDark">
@@ -833,20 +1380,20 @@ button.week-day:hover { background:#302833; }
     </main>
 
     <div id="canvas-view" class="fixed inset-0 z-30 bg-jp-beige hidden flex-col overflow-hidden bg-japanese-pattern">
-        <div class="z-20 bg-white/85 backdrop-blur-md border-b border-jp-skyPale/60 px-6 py-3 flex items-center justify-between shadow-sm">
-            <div class="flex items-center space-x-4">
-                <button onclick="app.closeCanvas()" class="px-4 py-1.5 bg-jp-beigeCard text-jp-sky hover:text-jp-textDark rounded-full transition-colors flex items-center gap-2 text-xs border border-jp-skyPale">
-                    <i class="fa-solid fa-arrow-left"></i>
+        <div class="canvas-toolbar z-20 bg-white/85 backdrop-blur-md border-b border-jp-skyPale/60 px-6 py-3 flex items-center justify-between shadow-sm">
+            <div class="canvas-identity flex items-center space-x-4">
+                <button onclick="app.closeCanvas()" class="canvas-control px-4 py-1.5 bg-jp-beigeCard text-jp-sky hover:text-jp-textDark rounded-full transition-colors flex items-center gap-2 text-xs border border-jp-skyPale">
+                    <span aria-hidden="true" class="canvas-symbol">←</span>
                     <span>В список</span>
                 </button>
                 <div class="h-4 w-px bg-jp-skyPale"></div>
-                <div>
+                <div class="canvas-caption">
                     <h2 id="canvas-task-title" class="font-serif font-bold text-jp-sky text-base sm:text-lg flex items-center gap-2"></h2>
                     <p id="canvas-task-stats" class="text-xs text-jp-skyMuted font-medium"></p>
                 </div>
             </div>
 
-            <div class="hidden md:flex items-center gap-2 bg-jp-sakuraBg border border-jp-sakuraBorder px-3.5 py-1.5 rounded-full text-xs font-bold text-jp-sakuraText shadow-sm">
+            <div class="canvas-total hidden md:flex items-center gap-2 bg-jp-sakuraBg border border-jp-sakuraBorder px-3.5 py-1.5 rounded-full text-xs font-bold text-jp-sakuraText shadow-sm">
                 <span>🌸 Всего:</span>
                 <span id="canvas-total-sakura" class="font-mono text-sm">0</span>
             </div>
@@ -858,23 +1405,21 @@ button.week-day:hover { background:#302833; }
             </div>
 
             <div class="flex items-center space-x-3">
-                <div class="flex items-center bg-jp-beigeCard border border-jp-skyPale rounded-full p-0.5 text-xs text-jp-sky">
+                <div class="canvas-zoom flex items-center bg-jp-beigeCard border border-jp-skyPale rounded-full p-0.5 text-xs text-jp-sky">
                     <button onclick="app.adjustZoom(-0.1)" title="Уменьшить масштаб" class="px-2.5 py-1 hover:bg-white rounded-full transition-colors">
-                        <i class="fa-solid fa-minus"></i>
+                        <span aria-hidden="true" class="canvas-symbol">−</span>
                     </button>
                     <span id="zoom-indicator" class="px-2 font-mono font-semibold text-[11px] text-jp-skyMuted min-w-[45px] text-center">100%</span>
                     <button onclick="app.adjustZoom(0.1)" title="Увеличить масштаб" class="px-2.5 py-1 hover:bg-white rounded-full transition-colors">
-                        <i class="fa-solid fa-plus"></i>
+                        <span aria-hidden="true" class="canvas-symbol">+</span>
                     </button>
                 </div>
 
-                <button onclick="app.resetCanvasView()" title="Центрировать холст" class="p-2 text-jp-sky hover:text-jp-textDark bg-jp-beigeCard border border-jp-skyPale rounded-full transition-colors text-xs">
-                    <i class="fa-solid fa-arrows-to-center"></i>
+                <button onclick="app.resetCanvasView()" title="Центрировать холст" class="canvas-control p-2 text-jp-sky hover:text-jp-textDark bg-jp-beigeCard border border-jp-skyPale rounded-full transition-colors text-xs">
+                    <span aria-hidden="true" class="canvas-symbol">⌖</span>
                 </button>
 
-                <button id="btn-add-card" onclick="app.activatePlacementMode()" class="px-4 py-1.5 bg-white hover:bg-jp-beigeCard text-jp-sky text-xs font-serif font-bold rounded-full flex items-center gap-1.5 border border-jp-skyPale shadow-sm transition-all">
-                    <i class="fa-solid fa-plus"></i>
-                    <span>+ Карточка</span>
+                <button id="btn-add-card" onclick="app.activatePlacementMode()" class="px-4 py-1.5 bg-white hover:bg-jp-beigeCard text-jp-sky text-xs font-serif font-bold rounded-full flex items-center gap-1.5 border border-jp-skyPale shadow-sm transition-all"><span>+ Карточка</span>
                 </button>
             </div>
         </div>
@@ -1121,7 +1666,7 @@ button.week-day:hover { background:#302833; }
                 </div>
 
                 <!-- PINK AMOUNT SECTION -->
-                <div class="mb-4 p-3.5 bg-jp-sakuraBg border border-jp-sakuraBorder rounded-xl">
+                <div class="subtask-amount-group mb-4 p-3.5 bg-jp-sakuraBg border border-jp-sakuraBorder rounded-xl">
                     <label class="block text-xs font-bold text-jp-sakuraText mb-1.5 flex items-center gap-1.5">
                         <span>🌸</span>
                         <span>Сумма подзадачи</span>
@@ -1134,7 +1679,7 @@ button.week-day:hover { background:#302833; }
                 </div>
 
                 <!-- EMERALD GREEN TIME & DATE RANGE SECTION -->
-                <div class="mb-4 p-3.5 bg-jp-timeBg border border-jp-timeBorder rounded-xl">
+                <div class="subtask-schedule-group mb-4 p-3.5 bg-jp-timeBg border border-jp-timeBorder rounded-xl">
                     <label class="block text-xs font-bold text-jp-timeText mb-2 flex items-center gap-1.5">
                         <i class="fa-regular fa-clock"></i>
                         <span>Временные рамки подзадачи</span>
@@ -1178,7 +1723,7 @@ button.week-day:hover { background:#302833; }
                     <label><input type="checkbox" id="reload-auto"> Автоплатёж</label>
                 </div>
                 <!-- SECTION FOR IMAGES IN EDIT MODAL ONLY -->
-                <div class="mb-6 p-3.5 bg-jp-beige/60 border border-jp-skyPale/60 rounded-xl">
+                <div class="subtask-image-group mb-6 p-3.5 bg-jp-beige/60 border border-jp-skyPale/60 rounded-xl">
                     <label class="block text-xs font-bold text-jp-sky mb-2 flex items-center justify-between">
                         <span class="flex items-center gap-1.5">
                             <i class="fa-regular fa-image"></i>
@@ -1188,7 +1733,7 @@ button.week-day:hover { background:#302833; }
                     </label>
 
                     <div class="flex items-center gap-2 mb-3">
-                        <label class="px-3 py-1.5 bg-white border border-jp-skyPale text-jp-sky hover:bg-jp-beigeCard rounded-lg text-xs font-semibold cursor-pointer shadow-sm flex items-center gap-1.5 transition-colors">
+                        <label class="subtask-image-picker px-3 py-1.5 bg-white border border-jp-skyPale text-jp-sky hover:bg-jp-beigeCard rounded-lg text-xs font-semibold cursor-pointer shadow-sm flex items-center gap-1.5 transition-colors">
                             <i class="fa-solid fa-paperclip text-[11px]"></i>
                             <span>Выбрать файл</span>
                             <input type="file" id="subtask-images-file-input" accept="image/*" multiple onchange="app.handleImageFileUpload(event)" class="hidden">
@@ -2732,6 +3277,14 @@ button.week-day:hover { background:#302833; }
                 return '--progress-dark:' + colors[0] + ';--progress-color:' + colors[1];
             }
 
+            taskTheme(task) {
+                const themeIds = {"task_1790875169810":"evy","task_1793513040292":"aura","task_1790869445272":"reload","task_1790842850629":"birch","task_1790872467800":"aist","task_1790876742861":"coins","task_1790844800478":"home","task_1790844082557":"drive","task_1790871093031":"svag","task_1790870302227":"collector","task_1790876278340":"game","task_1790842985202":"school"};
+                const themeTitles = {"evy planiki":"evy","reload":"aura","aura 047":"reload","aura047":"reload","hesychasm 34":"birch","aist":"aist","currency coins":"coins","home":"home","drive":"drive","svag":"svag","collector":"collector","game ioi":"game","учёба кжт":"school"};
+                const title = task.title.trim().toLowerCase();
+                if (Object.hasOwn(themeIds, task.id)) return themeIds[task.id];
+                return Object.hasOwn(themeTitles, title) ? themeTitles[title] : undefined;
+            }
+
             renderDashboard() {
                 const grid = document.getElementById('tasks-grid');
                 const emptyState = document.getElementById('empty-state');
@@ -2753,9 +3306,7 @@ button.week-day:hover { background:#302833; }
                     const stats = this.calculateTaskStats(task);
                     const card = document.createElement('div');
                     card.className = 'divine-card rounded-2xl p-5 flex flex-col justify-between group cursor-pointer';
-                    const themeIds = {"task_1790875169810":"evy","task_1793513040292":"aura","task_1790869445272":"reload","task_1790842850629":"birch","task_1790872467800":"aist","task_1790876742861":"coins","task_1790844800478":"home","task_1790844082557":"drive","task_1790871093031":"svag","task_1790870302227":"collector","task_1790876278340":"game","task_1790842985202":"school"};
-                    const themeTitles = {"evy planiki":"evy","reload":"aura","aura 047":"reload","aura047":"reload","hesychasm 34":"birch","aist":"aist","currency coins":"coins","home":"home","drive":"drive","svag":"svag","collector":"collector","game ioi":"game","учёба кжт":"school"};
-                    const theme = themeIds[task.id] || themeTitles[task.title.trim().toLowerCase()];
+                    const theme = this.taskTheme(task);
                     if (theme) card.dataset.taskTheme = theme;
                     
                     card.innerHTML = `
@@ -3105,6 +3656,9 @@ button.week-day:hover { background:#302833; }
 
                 const task = this.tasks.find(t => t.id === this.activeTaskId);
                 if (!task) return;
+                const theme = this.taskTheme(task) || "paper";
+                document.getElementById('canvas-view').dataset.canvasTheme = theme;
+                document.getElementById('subtask-modal').dataset.canvasTheme = theme;
 
                 const stats = this.calculateTaskStats(task);
                 document.getElementById('canvas-task-stats').innerText = `Карточек: ${stats.subtaskCount} | Выполнено: ${stats.completed}`;
@@ -3112,11 +3666,11 @@ button.week-day:hover { background:#302833; }
 
                 if (!task.subtasks || task.subtasks.length === 0) {
                     layer.innerHTML = `
-                        <div class="absolute top-24 left-24 divine-card rounded-2xl p-6 max-w-sm text-center bg-white">
+                        <div class="absolute top-24 left-24 canvas-empty divine-card rounded-2xl p-6 max-w-sm text-center bg-white">
                             <i class="fa-solid fa-sun text-3xl text-jp-sky mb-3 sun-glow"></i>
                             <h4 class="font-serif font-bold text-jp-sky text-base">Нити не натянуты</h4>
                             <p class="text-xs text-jp-skyMuted my-2">Нажмите "+ Карточка", затем кликните в любое место на холсте.</p>
-                            <button onclick="app.activatePlacementMode()" class="mt-2 px-5 py-2 bg-white text-jp-sky text-xs font-serif font-bold rounded-full border border-jp-skyPale shadow-sm hover:bg-jp-beigeCard">
+                            <button onclick="app.activatePlacementMode()" class="canvas-control mt-2 px-5 py-2 bg-white text-jp-sky text-xs font-serif font-bold rounded-full border border-jp-skyPale shadow-sm hover:bg-jp-beigeCard">
                                 + Добавить карточку
                             </button>
                         </div>
@@ -3155,8 +3709,8 @@ button.week-day:hover { background:#302833; }
                     }
 
                     nodeEl.id = `node-${node.id}`;
-                    nodeEl.className = `absolute divine-card rounded-2xl p-4 w-64 shadow-lg border cursor-grab active:cursor-grabbing bg-white ${cardGlowClass} ${
-                        node.completed ? 'opacity-70 border-jp-skyPale/60' : ''
+                    nodeEl.className = `absolute canvas-node divine-card rounded-2xl p-4 w-64 shadow-lg border cursor-grab active:cursor-grabbing bg-white ${cardGlowClass} ${
+                        node.completed ? 'is-completed' : ''
                     }`;
                     nodeEl.style.left = `${node.x}px`;
                     nodeEl.style.top = `${node.y}px`;
@@ -3171,45 +3725,45 @@ button.week-day:hover { background:#302833; }
 
                         <div class="node-heading flex items-start justify-between gap-2 mb-2">
                             <div class="flex items-center gap-2">
-                                <input type="checkbox" ${node.completed ? 'checked' : ''} 
+                                <input type="checkbox" aria-label="Отметить выполнение" ${node.completed ? 'checked' : ''} 
                                     onclick="event.stopPropagation(); app.toggleNodeComplete(${this.escapeHandlerArgument(node.id)})"
                                     class="w-4 h-4 accent-jp-sky cursor-pointer rounded">
                                 <h4 class="font-bold text-xs sm:text-sm text-jp-sky ${node.completed ? 'line-through text-jp-skyMuted' : ''}">
                                     ${this.escapeHtml(node.title)}
                                 </h4>
                             </div>
-                            <div class="flex items-center space-x-1">
-                                ${node.isFavorite ? '<i class="fa-solid fa-star text-jp-gold text-xs mr-1 animate-pulse" title="Приоритетная подзадача"></i>' : ''}
-                                <button onclick="event.stopPropagation(); app.openSubtaskModal(${this.escapeHandlerArgument(node.id)})" class="text-jp-skyMuted hover:text-jp-sky p-1 text-xs">
-                                    <i class="fa-solid fa-pencil"></i>
+                            <div class="canvas-node-actions">
+                                ${node.isFavorite ? '<span class="node-favorite-mark text-xs mr-1" title="Приоритетная подзадача">★</span>' : ''}
+                                <button onclick="event.stopPropagation(); app.openSubtaskModal(${this.escapeHandlerArgument(node.id)})" aria-label="Редактировать подзадачу" class="text-jp-skyMuted hover:text-jp-sky p-1 text-xs">
+                                    <span aria-hidden="true" class="canvas-symbol">✎</span>
                                 </button>
-                                <button onclick="event.stopPropagation(); app.deleteSubtask(${this.escapeHandlerArgument(node.id)})" class="text-jp-skyMuted hover:text-red-500 p-1 text-xs">
-                                    <i class="fa-solid fa-trash"></i>
+                                <button onclick="event.stopPropagation(); app.deleteSubtask(${this.escapeHandlerArgument(node.id)})" aria-label="Удалить подзадачу" class="text-jp-skyMuted hover:text-red-500 p-1 text-xs">
+                                    <span aria-hidden="true" class="canvas-trash"></span>
                                 </button>
                             </div>
                         </div>
 
                         <div class="node-details">
                         ${node.amountSakura > 0 ? `
-                            <div class="mb-2 bg-jp-sakuraBg border border-jp-sakuraBorder text-jp-sakuraText text-[11px] font-mono font-bold px-2 py-0.5 rounded-md inline-flex items-center gap-1 shadow-sm">
+                            <div class="node-amount mb-2 bg-jp-sakuraBg border border-jp-sakuraBorder text-jp-sakuraText text-[11px] font-mono font-bold px-2 py-0.5 rounded-md inline-flex items-center gap-1 shadow-sm">
                                 <span>🌸</span>
                                 <span>${this.formatNumberWithSpaces(node.amountSakura)}</span>
                             </div>
                         ` : ''}
 
                         ${hasTime ? `
-                            <div class="mb-2 bg-jp-timeBg border border-jp-timeBorder text-jp-timeText text-[10px] font-mono font-bold px-2 py-0.5 rounded-md flex items-center gap-1">
+                            <div class="node-time mb-2 bg-jp-timeBg border border-jp-timeBorder text-jp-timeText text-[10px] font-mono font-bold px-2 py-0.5 rounded-md flex items-center gap-1">
                                 <i class="fa-regular fa-clock text-[9px]"></i>
                                 <span class="truncate">${this.escapeHtml(timeRangeStr)}</span>
                             </div>
                         ` : ''}
 
-                        ${node.note ? `<p class="text-xs text-jp-textDark bg-jp-beige/80 p-2.5 rounded-xl border border-jp-skyPale/30 mb-2 whitespace-pre-wrap">${this.escapeHtml(node.note)}</p>` : ''}
+                        ${node.note ? `<p class="node-note text-xs text-jp-textDark bg-jp-beige/80 p-2.5 rounded-xl border border-jp-skyPale/30 mb-2 whitespace-pre-wrap">${this.escapeHtml(node.note)}</p>` : ''}
                         </div>
                     `;
 
                     nodeEl.addEventListener('mousedown', (e) => {
-                        if (e.target.classList.contains('card-anchor') || e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT' || e.target.tagName === 'I') {
+                        if (e.target.closest('.card-anchor, button, input, i, .node-favorite-mark')) {
                             return;
                         }
                         const container = document.getElementById('canvas-container');
@@ -3546,6 +4100,7 @@ button.week-day:hover { background:#302833; }
                     startDot.setAttribute('fill', thread.startAttached ? '#FFFFFF' : '#EF4444');
                     startDot.setAttribute('stroke', thread.startAttached ? '#729FCF' : '#FFFFFF');
                     startDot.setAttribute('stroke-width', '2');
+                    startDot.setAttribute('data-attached', String(Boolean(thread.startAttached)));
                     startDot.setAttribute('class', `thread-handle ${isStartActive ? 'active-handle' : ''}`);
 
                     startDot.addEventListener('click', (e) => {
@@ -3561,6 +4116,7 @@ button.week-day:hover { background:#302833; }
                     endDot.setAttribute('fill', thread.endAttached ? '#FFFFFF' : '#EF4444');
                     endDot.setAttribute('stroke', thread.endAttached ? '#729FCF' : '#FFFFFF');
                     endDot.setAttribute('stroke-width', '2');
+                    endDot.setAttribute('data-attached', String(Boolean(thread.endAttached)));
                     endDot.setAttribute('class', `thread-handle ${isEndActive ? 'active-handle' : ''}`);
 
                     endDot.addEventListener('click', (e) => {
