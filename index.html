@@ -586,6 +586,34 @@ button,label { touch-action:manipulation; }
     background-size:auto 94%,100% 100%,100% 100%;
     background-repeat:no-repeat;
 }
+#tasks-grid > [data-task-theme="absolute-being"] {
+    --card-surface:#152640;
+    --card-edge:#365275;
+    --card-ink:#f4f8ff;
+    --progress-dark:#7aaafa;
+    --progress-color:#e4edf9;
+    background:
+        linear-gradient(115deg,transparent 46%,#c9ddfa21 67%,#deeafa38 79%,transparent 98%),
+        linear-gradient(135deg,var(--card-surface) 13%,#213b5d 58%,var(--card-edge));
+    border-color:#819dbb;
+    box-shadow:0 6px 18px #172a4640,inset 0 1px 0 #e2edff68;
+}
+#tasks-grid > [data-task-theme="absolute-being"]::before {
+    opacity:1;
+    mask-image:none;
+    background:
+        linear-gradient(45deg,transparent calc(50% - .55px),#ff8b97 calc(50% - .55px) calc(50% + .55px),transparent calc(50% + .55px)) 85% 33%/6px 6px no-repeat,
+        linear-gradient(-45deg,transparent calc(50% - .55px),#ff8b97 calc(50% - .55px) calc(50% + .55px),transparent calc(50% + .55px)) 85% 33%/6px 6px no-repeat,
+        linear-gradient(45deg,transparent calc(50% - .55px),#f47181 calc(50% - .55px) calc(50% + .55px),transparent calc(50% + .55px)) 94% 52%/5px 5px no-repeat,
+        linear-gradient(-45deg,transparent calc(50% - .55px),#f47181 calc(50% - .55px) calc(50% + .55px),transparent calc(50% + .55px)) 94% 52%/5px 5px no-repeat,
+        radial-gradient(circle at 68% 27%,#f8fbffe5 0 .65px,transparent 1.35px),
+        radial-gradient(circle at 93% 24%,#fff 0 .85px,#e6f1ff9c 1.15px,#b6d6ff38 2.5px,transparent 5px),
+        radial-gradient(circle at 75% 39%,#fff 0 .85px,#e6f1ff9c 1.15px,#b6d6ff38 2.5px,transparent 5px),
+        radial-gradient(circle at 90% 44%,#f8fbffe5 0 .65px,transparent 1.35px),
+        radial-gradient(circle at 63% 53%,#f8fbffe5 0 .65px,transparent 1.35px),
+        radial-gradient(circle at 81% 58%,#fff 0 .85px,#e6f1ff9c 1.15px,#b6d6ff38 2.5px,transparent 5px),
+        radial-gradient(circle at 96% 39%,#f8fbffe5 0 .65px,transparent 1.35px);
+}
 </style>
 
 <style id="nitochka-moon-calendar">
@@ -722,6 +750,47 @@ button.week-day:hover { background:#302833; }
     --world-scheme:light;
     --world-on-accent:#ffffff;
     --world-loose:#a32f45;
+}
+
+[data-canvas-theme="absolute-being"] {
+    --world-floor:#0f1b30;
+    --world-horizon:#293f62;
+    --world-surface:#22324b;
+    --world-panel:#30435e;
+    --world-text:#f2f7ff;
+    --world-muted:#c0cfe4;
+    --world-edge:#7088a5;
+    --world-accent:#d9e8ff;
+    --world-counter:#f599a4;
+    --world-thread:#e0eaff;
+    --world-thread-end:#93bcfa;
+    --world-motif:
+        linear-gradient(45deg,transparent calc(50% - .55px),#fb8291 calc(50% - .55px) calc(50% + .55px),transparent calc(50% + .55px)) 73% 24%/7px 7px no-repeat,
+        linear-gradient(-45deg,transparent calc(50% - .55px),#fb8291 calc(50% - .55px) calc(50% + .55px),transparent calc(50% + .55px)) 73% 24%/7px 7px no-repeat,
+        linear-gradient(45deg,transparent calc(50% - .55px),#f2788a calc(50% - .55px) calc(50% + .55px),transparent calc(50% + .55px)) 93% 56%/6px 6px no-repeat,
+        linear-gradient(-45deg,transparent calc(50% - .55px),#f2788a calc(50% - .55px) calc(50% + .55px),transparent calc(50% + .55px)) 93% 56%/6px 6px no-repeat,
+        linear-gradient(45deg,transparent calc(50% - .55px),#ee8293 calc(50% - .55px) calc(50% + .55px),transparent calc(50% + .55px)) 22% 76%/6px 6px no-repeat,
+        linear-gradient(-45deg,transparent calc(50% - .55px),#ee8293 calc(50% - .55px) calc(50% + .55px),transparent calc(50% + .55px)) 22% 76%/6px 6px no-repeat,
+        radial-gradient(circle at 8% 15%,#f8fbffe5 0 .65px,transparent 1.35px),
+        radial-gradient(circle at 29% 11%,#fff 0 .85px,#e6f1ff9c 1.15px,#b6d6ff38 2.5px,transparent 5px),
+        radial-gradient(circle at 46% 27%,#f8fbffe5 0 .65px,transparent 1.35px),
+        radial-gradient(circle at 62% 17%,#fff 0 .85px,#e6f1ff9c 1.15px,#b6d6ff38 2.5px,transparent 5px),
+        radial-gradient(circle at 86% 12%,#f8fbffe5 0 .65px,transparent 1.35px),
+        radial-gradient(circle at 93% 30%,#fff 0 .85px,#e6f1ff9c 1.15px,#b6d6ff38 2.5px,transparent 5px),
+        radial-gradient(circle at 12% 47%,#fff 0 .85px,#e6f1ff9c 1.15px,#b6d6ff38 2.5px,transparent 5px),
+        radial-gradient(circle at 38% 54%,#f8fbffe5 0 .65px,transparent 1.35px),
+        radial-gradient(circle at 66% 51%,#fff 0 .85px,#e6f1ff9c 1.15px,#b6d6ff38 2.5px,transparent 5px),
+        radial-gradient(circle at 78% 64%,#f8fbffe5 0 .65px,transparent 1.35px),
+        radial-gradient(circle at 52% 77%,#fff 0 .85px,#e6f1ff9c 1.15px,#b6d6ff38 2.5px,transparent 5px),
+        radial-gradient(circle at 88% 86%,#fff 0 .85px,#e6f1ff9c 1.15px,#b6d6ff38 2.5px,transparent 5px),
+        radial-gradient(circle at 24% 89%,#f8fbffe5 0 .65px,transparent 1.35px),
+        radial-gradient(circle at 5% 68%,#f8fbffe5 0 .65px,transparent 1.35px),
+        linear-gradient(120deg,transparent 39%,#567fb718 55%,#b5cbeb2f 68%,#638bc927 78%,transparent 91%),
+        radial-gradient(ellipse at 87% 35%,#9fb5d648 0%,#708fbb24 27%,transparent 62%);
+    --world-scheme:dark;
+    --world-on-accent:#142541;
+    --world-loose:#ff98a6;
+    --world-node-finish:linear-gradient(147deg,#c8e0ff19,transparent 58%);
 }
 
 [data-canvas-theme="aura"] {
@@ -3278,8 +3347,8 @@ button.week-day:hover { background:#302833; }
             }
 
             taskTheme(task) {
-                const themeIds = {"task_1790875169810":"evy","task_1793513040292":"aura","task_1790869445272":"reload","task_1790842850629":"birch","task_1790872467800":"aist","task_1790876742861":"coins","task_1790844800478":"home","task_1790844082557":"drive","task_1790871093031":"svag","task_1790870302227":"collector","task_1790876278340":"game","task_1790842985202":"school"};
-                const themeTitles = {"evy planiki":"evy","reload":"aura","aura 047":"reload","aura047":"reload","hesychasm 34":"birch","aist":"aist","currency coins":"coins","home":"home","drive":"drive","svag":"svag","collector":"collector","game ioi":"game","учёба кжт":"school"};
+                const themeIds = {"task_1796548260240":"absolute-being","task_1790875169810":"evy","task_1793513040292":"aura","task_1790869445272":"reload","task_1790842850629":"birch","task_1790872467800":"aist","task_1790876742861":"coins","task_1790844800478":"home","task_1790844082557":"drive","task_1790871093031":"svag","task_1790870302227":"collector","task_1790876278340":"game","task_1790842985202":"school"};
+                const themeTitles = {"absolute being":"absolute-being","evy planiki":"evy","reload":"aura","aura 047":"reload","aura047":"reload","hesychasm 34":"birch","aist":"aist","currency coins":"coins","home":"home","drive":"drive","svag":"svag","collector":"collector","game ioi":"game","учёба кжт":"school"};
                 const title = task.title.trim().toLowerCase();
                 if (Object.hasOwn(themeIds, task.id)) return themeIds[task.id];
                 return Object.hasOwn(themeTitles, title) ? themeTitles[title] : undefined;
